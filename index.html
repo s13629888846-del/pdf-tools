@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF工具�?- 免费在线PDF工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#f0f2f5;min-height:100vh}
+.header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:700;color:#1a3c6e;display:flex;align-items:center;gap:8px}
+.logo svg{width:32px;height:32px}
+.container{max-width:1200px;margin:0 auto;padding:32px 24px}
+.hero{text-align:center;padding:40px 0 24px}
+.hero h1{font-size:32px;color:#1a1a2e;margin-bottom:12px}
+.hero p{font-size:16px;color:#666;max-width:600px;margin:0 auto}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:32px}
+.tool-card{background:#fff;border-radius:12px;padding:28px 24px;cursor:pointer;transition:all .2s;border:2px solid transparent;text-align:center}
+.tool-card:hover{border-color:#3b82f6;transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.12)}
+.tool-card .icon{width:56px;height:56px;background:#e8f0fe;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px}
+.tool-card h3{font-size:17px;color:#1a1a2e;margin-bottom:8px}
+.tool-card p{font-size:13px;color:#888;line-height:1.5}
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:100;justify-content:center;align-items:center}
+.modal-overlay.active{display:flex}
+.modal{background:#fff;border-radius:16px;padding:32px;max-width:560px;width:90%;max-height:80vh;overflow-y:auto}
+.modal h2{font-size:20px;color:#1a1a2e;margin-bottom:8px}
+.modal .sub{font-size:13px;color:#999;margin-bottom:24px}
+.dropzone{border:2px dashed #d0d5dd;border-radius:12px;padding:40px 20px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:16px}
+.dropzone:hover,.dropzone.dragover{border-color:#3b82f6;background:#f0f5ff}
+.dropzone .dz-icon{font-size:40px;margin-bottom:12px}
+.dropzone .dz-text{font-size:15px;color:#333;margin-bottom:4px}
+.dropzone .dz-hint{font-size:12px;color:#aaa}
+.file-list{margin:12px 0;max-height:200px;overflow-y:auto}
+.file-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#f8f9fb;border-radius:8px;margin-bottom:6px;font-size:13px}
+.file-item .remove{cursor:pointer;color:#e74c3c;font-weight:700;padding:2px 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all .2s;gap:6px}
+.btn-primary{background:#3b82f6;color:#fff;width:100%}
+.btn-primary:hover{background:#2563eb}
+.btn-primary:disabled{background:#93c5fd;cursor:not-allowed}
+.btn-secondary{background:#f0f2f5;color:#333}
+.btn-secondary:hover{background:#e2e6ea}
+.result-box{display:none;margin-top:16px;padding:16px;background:#ecfdf5;border-radius:8px;text-align:center}
+.result-box.active{display:block}
+.result-box .success{color:#059669;font-size:15px;margin-bottom:8px}
+.footer{text-align:center;padding:24px;color:#999;font-size:12px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#e74c3c"/><text x="6" y="23" font-size="20" fill="#fff" font-weight="bold">P</text></svg>
+    PDF工具�?  </div>
+  <span style="color:#999;font-size:13px">纯浏览器处理，文件不上传服务�?/span>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>免费在线PDF工具</h1>
+    <p>合并、拆分、压缩PDF —�?所有操作都在你的浏览器中完成，文件不会上传到任何服务器</p>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card" onclick="openTool('merge')">
+      <div class="icon">📑</div>
+      <h3>合并PDF</h3>
+      <p>把多个PDF文件合并成一个，支持自定义排列顺�?/p>
+    </div>
+    <div class="tool-card" onclick="openTool('split')">
+      <div class="icon">✂️</div>
+      <h3>拆分PDF</h3>
+      <p>把一个PDF按页面拆分成多个文件，或提取指定页面</p>
+    </div>
+    <div class="tool-card" onclick="openTool('extract')">
+      <div class="icon">📄</div>
+      <h3>提取页面</h3>
+      <p>从一个PDF中提取你需要的特定页面</p>
+    </div>
+    <div class="tool-card" onclick="openTool('compress')">
+      <div class="icon">📦</div>
+      <h3>压缩PDF</h3>
+      <p>减小PDF文件大小，方便分享和传输</p>
+    </div>
+    <div class="tool-card" onclick="openTool('rotate')">
+      <div class="icon">🔄</div>
+      <h3>旋转PDF</h3>
+      <p>把PDF页面方向旋转90°/180°/270°</p>
+    </div>
+    <div class="tool-card" onclick="openTool('remove')">
+      <div class="icon">🗑�?/div>
+      <h3>删除页面</h3>
+      <p>从PDF中删除不需要的页面</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="footer">PDF工具�?© 2025 · 隐私优先 · 文件仅在浏览器本地处�?/div>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
